@@ -1,0 +1,77 @@
+# RSFF Configuration - Default Hyperparameters
+# These values work across LOL, SID, DarkFace, VE-LOL datasets
+
+# ===== Decomposition Parameters =====
+decomposition:
+  # Illumination smoothness weight (structure-aware TV)
+  lambda_r: 0.001
+  # Reflectance gradient sparsity weight
+  lambda_g: 0.01
+  # Structure-aware TV alpha (edge sensitivity)
+  alpha: 10.0
+
+# ===== Frequency Flow Parameters =====
+frequency_flow:
+  # Base illumination amplification factor
+  beta_0: 1.0
+  # Amplification delta for Gaussian envelope
+  delta_beta: 0.5
+  # Standard deviation for scale-dependent amplification
+  sigma_j: 1.5
+  # Inter-scale coupling coefficient
+  gamma: 0.1
+  # Time step for frequency flow discretization
+  delta_t: 0.1
+  # Number of wavelet decomposition levels
+  wavelet_levels: 4
+  # Wavelet type
+  wavelet_type: "db4"
+
+# ===== Enhancement Losses =====
+enhancement:
+  # Frequency-domain loss weight
+  alpha_freq: 0.5
+  # Frequency smoothness weight
+  lambda_smooth: 0.001
+
+# ===== Optimization Parameters =====
+optimization:
+  # Optimizer type
+  optimizer: "adam"
+  # Learning rate
+  lr: 0.01
+  # Adam beta1
+  beta1: 0.9
+  # Adam beta2
+  beta2: 0.999
+  # Maximum iterations per image
+  max_iterations: 100
+  # Early stopping: loss change threshold
+  early_stop_threshold: 0.0001
+  # Early stopping: patience (consecutive iterations)
+  early_stop_patience: 5
+
+# ===== Denoising Parameters =====
+denoising:
+  # Enable denoising stage
+  enabled: true
+  # Bilateral filter spatial sigma
+  sigma_spatial: 5.0
+  # Bilateral filter color sigma
+  sigma_color: 0.1
+
+# ===== Model Architecture =====
+model:
+  # Decomposition network hidden channels
+  hidden_channels: 32
+  # Output constrained to [0, 1]
+  output_sigmoid: true
+
+# ===== Evaluation =====
+evaluation:
+  # Metrics to compute
+  metrics:
+    - "psnr"
+    - "ssim"
+    - "lpips"
+    - "niqe"

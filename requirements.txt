@@ -1,0 +1,25 @@
+# RSFF - Retinex-Scattering Frequency Flows
+# Zero-Shot Low-Light Image Enhancement
+
+# Core dependencies
+torch>=1.9.0
+torchvision>=0.10.0
+numpy>=1.19.0
+
+# Wavelet transforms
+PyWavelets>=1.1.0
+
+# Image processing
+opencv-python>=4.5.0
+scikit-image>=0.18.0
+Pillow>=8.0.0
+
+# Perceptual metrics
+lpips>=0.1.4
+
+# Configuration and utilities
+PyYAML>=5.4.0
+tqdm>=4.60.0
+
+# Optional: For NIQE/BRISQUE metrics
+scipy>=1.6.0
